@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#0D0D0D"/>
+  <defs>
+    <radialGradient id="g7" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan7" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="4" x2="8" y2="4" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#scan7)"/>
+  <rect width="640" height="400" fill="url(#g7)"/>
+  <!-- Pixel Controller Outline -->
+  <rect x="164" y="126" width="312" height="148" rx="34" fill="#141414" stroke="#FFFFFF" stroke-width="2.5"/>
+  <!-- D-Pad -->
+  <rect x="226" y="168" width="22" height="64" fill="#FFFFFF"/>
+  <rect x="205" y="189" width="64" height="22" fill="#FFFFFF"/>
+  <!-- Pixel Action Buttons -->
+  <rect x="394" y="164" width="20" height="20" fill="#FFFFFF"/>
+  <rect x="422" y="190" width="20" height="20" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="366" y="190" width="20" height="20" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="394" y="216" width="20" height="20" fill="#FFFFFF" fill-opacity="0.45"/>
+  <!-- Floating Pixel Blocks -->
+  <rect x="116" y="84" width="14" height="14" fill="#FFFFFF" fill-opacity="0.4"/>
+  <rect x="514" y="96" width="10" height="10" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="498" y="302" width="16" height="16" fill="#FFFFFF" fill-opacity="0.3"/>
+  <rect x="132" y="306" width="10" height="10" fill="#FFFFFF" fill-opacity="0.6"/>
+</svg>

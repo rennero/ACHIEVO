@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#0E0E0E"/>
+  <defs>
+    <radialGradient id="g8" cx="62%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g8)"/>
+  <!-- Architectural Ascending Monoliths -->
+  <rect x="148" y="240" width="62" height="90" fill="#171717" stroke="#FFFFFF" stroke-opacity="0.3"/>
+  <rect x="234" y="196" width="62" height="134" fill="#1B1B1B" stroke="#FFFFFF" stroke-opacity="0.45"/>
+  <rect x="320" y="150" width="62" height="180" fill="#212121" stroke="#FFFFFF" stroke-opacity="0.65"/>
+  <rect x="406" y="96" width="68" height="234" fill="#FFFFFF" fill-opacity="0.92"/>
+  <!-- Growth Vector Arrow -->
+  <path d="M132 214 Q260 198 378 82" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M358 80 H384 V106" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="96" y1="330" x2="544" y2="330" stroke="#FFFFFF" stroke-opacity="0.35"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#0D0D0D"/>
+  <defs>
+    <radialGradient id="g9" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g9)"/>
+  <!-- Scientific Paper Sheet -->
+  <rect x="196" y="64" width="248" height="272" rx="10" fill="#141414" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="228" y="102" width="118" height="12" fill="#FFFFFF"/>
+  <rect x="228" y="128" width="184" height="6" fill="#FFFFFF" fill-opacity="0.42"/>
+  <rect x="228" y="144" width="166" height="6" fill="#FFFFFF" fill-opacity="0.32"/>
+  <rect x="228" y="160" width="178" height="6" fill="#FFFFFF" fill-opacity="0.25"/>
+  <!-- Embedded Diagram -->
+  <rect x="228" y="186" width="184" height="92" rx="6" fill="#1B1B1B" stroke="#FFFFFF" stroke-opacity="0.28"/>
+  <ellipse cx="320" cy="232" rx="56" ry="20" stroke="#FFFFFF" stroke-opacity="0.65" transform="rotate(-18 320 232)"/>
+  <ellipse cx="320" cy="232" rx="56" ry="20" stroke="#FFFFFF" stroke-opacity="0.65" transform="rotate(18 320 232)"/>
+  <circle cx="320" cy="232" r="7" fill="#FFFFFF"/>
+  <rect x="228" y="296" width="120" height="6" fill="#FFFFFF" fill-opacity="0.35"/>
+</svg>

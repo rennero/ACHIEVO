@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#0D0D0D"/>
+  <defs>
+    <radialGradient id="g4" cx="50%" cy="60%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g4)"/>
+  <!-- Axis Lines -->
+  <line x1="108" y1="304" x2="536" y2="304" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <line x1="108" y1="92" x2="108" y2="304" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <line x1="108" y1="234" x2="536" y2="234" stroke="#FFFFFF" stroke-opacity="0.09" stroke-dasharray="4 6"/>
+  <line x1="108" y1="164" x2="536" y2="164" stroke="#FFFFFF" stroke-opacity="0.09" stroke-dasharray="4 6"/>
+  <!-- Bars -->
+  <rect x="148" y="220" width="38" height="84" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.3"/>
+  <rect x="212" y="180" width="38" height="124" fill="#FFFFFF" fill-opacity="0.26" stroke="#FFFFFF" stroke-opacity="0.4"/>
+  <rect x="276" y="206" width="38" height="98" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-opacity="0.35"/>
+  <rect x="340" y="138" width="38" height="166" fill="#FFFFFF" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.7"/>
+  <rect x="404" y="162" width="38" height="142" fill="#FFFFFF" fill-opacity="0.28" stroke="#FFFFFF" stroke-opacity="0.45"/>
+  <rect x="468" y="106" width="38" height="198" fill="#FFFFFF" fill-opacity="0.88"/>
+  <!-- Trend Polyline -->
+  <polyline points="167,196 231,154 295,176 359,116 423,138 487,88" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="167" cy="196" r="5" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="231" cy="154" r="5" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="359" cy="116" r="5" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="487" cy="88" r="6" fill="#FFFFFF"/>
+</svg>

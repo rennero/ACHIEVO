@@ -1,0 +1,172 @@
+(function () {
+  'use strict';
+
+  function initIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  function initHeaderScroll() {
+    const header = document.getElementById('siteHeader');
+    if (!header) return;
+
+    const update = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 18);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  function initCategoryStripScroll() {
+    const track = document.getElementById('categoryStripTrack');
+    const prevBtn = document.getElementById('categoryStripPrev');
+    const nextBtn = document.getElementById('categoryStripNext');
+    if (!track) return;
+
+    const getStep = () => Math.max(240, Math.round(track.clientWidth * 0.55));
+
+    const updateButtons = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+      if (nextBtn) nextBtn.disabled = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+    }
+
+    track.addEventListener(
+      'wheel',
+      (event) => {
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 0) return;
+
+        const scrollingRight = event.deltaY > 0;
+        const atStart = track.scrollLeft <= 0;
+        const atEnd = track.scrollLeft >= maxScroll - 1;
+
+        if ((scrollingRight && !atEnd) || (!scrollingRight && !atStart)) {
+          event.preventDefault();
+          track.scrollLeft += event.deltaY;
+        }
+      },
+      { passive: false }
+    );
+
+    let isPointerDown = false;
+    let isDragging = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    track.addEventListener('mousedown', (event) => {
+      if (event.button !== 0) return;
+      isPointerDown = true;
+      isDragging = false;
+      startX = event.pageX;
+      startScrollLeft = track.scrollLeft;
+    });
+
+    window.addEventListener('mousemove', (event) => {
+      if (!isPointerDown) return;
+      const deltaX = event.pageX - startX;
+      if (!isDragging && Math.abs(deltaX) > 6) {
+        isDragging = true;
+        track.classList.add('is-dragging');
+      }
+      if (isDragging) {
+        track.scrollLeft = startScrollLeft - deltaX * 1.15;
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      if (isDragging) {
+        window.setTimeout(() => {
+          track.classList.remove('is-dragging');
+          isDragging = false;
+        }, 40);
+      }
+    });
+
+    track.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons, { passive: true });
+    updateButtons();
+  }
+
+  function initCategoryJumpSpy() {
+    const track = document.getElementById('categoryStripTrack');
+    const pills = Array.from(document.querySelectorAll('.jump-pill[data-target-section]'));
+    if (!pills.length || !('IntersectionObserver' in window)) return;
+
+    const pillBySection = new Map();
+    const sections = [];
+
+    pills.forEach((pill) => {
+      const targetId = pill.getAttribute('data-target-section');
+      const section = targetId ? document.getElementById(targetId) : null;
+      if (section) {
+        pillBySection.set(targetId, pill);
+        sections.push(section);
+      }
+    });
+
+    if (!sections.length) return;
+
+    const setActive = (id) => {
+      pills.forEach((p) => p.classList.remove('is-active'));
+      const activePill = pillBySection.get(id);
+      if (activePill) {
+        activePill.classList.add('is-active');
+        if (track) {
+          const pillLeft = activePill.offsetLeft;
+          const pillRight = pillLeft + activePill.offsetWidth;
+          const viewLeft = track.scrollLeft;
+          const viewRight = viewLeft + track.clientWidth;
+          if (pillLeft < viewLeft || pillRight > viewRight) {
+            track.scrollTo({
+              left: Math.max(0, pillLeft - track.clientWidth / 2 + activePill.offsetWidth / 2),
+              behavior: 'smooth',
+            });
+          }
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: [0.1, 0.3, 0.6],
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initIcons();
+    initHeaderScroll();
+    initCategoryStripScroll();
+    initCategoryJumpSpy();
+  });
+})();

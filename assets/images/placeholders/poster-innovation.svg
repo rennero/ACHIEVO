@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#0E0E0E"/>
+  <defs>
+    <radialGradient id="g10" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g10)"/>
+  <!-- Isometric Wireframe Cube -->
+  <polygon points="320,86 432,148 432,262 320,324 208,262 208,148" fill="#151515" stroke="#FFFFFF" stroke-width="2.2"/>
+  <polyline points="208,148 320,210 432,148" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8"/>
+  <line x1="320" y1="210" x2="320" y2="324" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8"/>
+  <!-- Inner Illuminated Core -->
+  <polygon points="320,146 372,175 372,233 320,262 268,233 268,175" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="312" y="196" width="16" height="16" fill="#FFFFFF"/>
+  <!-- Pixel Sparks -->
+  <rect x="148" y="102" width="10" height="10" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="484" y="114" width="12" height="12" fill="#FFFFFF"/>
+  <rect x="478" y="294" width="8" height="8" fill="#FFFFFF" fill-opacity="0.5"/>
+  <rect x="162" y="286" width="12" height="12" fill="#FFFFFF" fill-opacity="0.35"/>
+</svg>
