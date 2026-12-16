@@ -1,66 +1,60 @@
 # ACHIEVO — Find Your Next Achievement
 
-**ACHIEVO** adalah platform informasi dan katalog kompetisi yang dirancang untuk mahasiswa menemukan berbagai peluang kompetisi teknologi di seluruh Indonesia.
+**ACHIEVO** is a competition discovery platform designed to help students and university learners discover competitions and opportunities across Indonesia.
 
-ACHIEVO menyediakan katalog kompetisi dari berbagai bidang, mulai dari Programming, Cyber Security, UI/UX Design, Data Science, Artificial Intelligence, hingga bidang teknologi dan inovasi lainnya.
+The platform provides an organized competition catalog covering various fields, including Programming, Cyber Security, UI/UX Design, Data Science, Artificial Intelligence, and other technology-related competitions.
 
-ACHIEVO memiliki dua bagian utama:
-- **Public Website:** Platform bagi pengunjung untuk menjelajahi katalog dan informasi kompetisi.
-- **Admin Panel:** Antarmuka administrator untuk menambahkan, melihat, mengedit, dan menghapus informasi kompetisi.
+ACHIEVO provides a public website for visitors and an administration panel for managing competition information.
 
 ---
 
-## 1. Project Information
+## ✨ Features
 
-| Information | Description |
-|---|---|
-| Project Name | ACHIEVO |
-| Tagline | Find Your Next Achievement |
-| Project Type | Competition Discovery Platform |
-| Target Users | Mahasiswa |
-| Platform | Web Application |
-| Development Stage | Frontend Completed |
-| Backend | PHP Native |
-| Database | Planned — MySQL |
-
-## 2. Main Features
-
-### Public Website
-
-- Homepage ACHIEVO.
-- Competition catalog.
-- Competition categories.
+### 🌐 Public Website
+- Modern and responsive homepage.
+- Competition catalog organized by categories.
 - Horizontal competition carousel.
-- Competition search.
-- Category filtering.
-- Competition detail page.
+- Competition search functionality.
+- Category-based filtering.
+- Competition detail pages.
 - Competition poster display.
-- Competition information and deadlines.
-- Original source links.
-- Registration links.
+- Organizer and competition information.
+- Registration deadlines and prize information.
+- Original source and registration links.
 
-### Admin Panel
-
+### 🔐 Admin Panel
 - Admin login interface.
-- Admin dashboard.
-- Add competition.
-- View competition catalog.
+- Competition management dashboard.
+- Add new competitions.
+- View all registered competitions.
 - Edit competition information.
-- Delete competition.
+- Delete competitions.
+- Upload competition posters.
 - Total competition counter.
-- Competition poster upload interface.
 
-### Temporary Data Simulation
+### 📋 Competition Information
+Each competition can include:
+- Competition Name
+- Competition Poster
+- Category
+- Organizer
+- Description
+- Education Level
+- Competition Format
+- Registration Fee
+- Team Size
+- Prize & Recognition
+- Registration Start Date
+- Registration Deadline
+- Location
+- Original Source URL
+- Registration URL
 
-Pada tahap pengembangan frontend, ACHIEVO menggunakan penyimpanan sementara untuk menguji integrasi antara Admin Panel dan Public Website.
+---
 
-Admin dapat mengisi formulir kompetisi, menyimpan data sementara, dan melihat hasilnya langsung pada katalog serta halaman detail publik.
+## 🏷️ Competition Categories
 
-Data simulasi tidak disimpan secara permanen di database.
-
-## 3. Competition Categories
-
-ACHIEVO memiliki 10 kategori utama:
+ACHIEVO provides 10 main competition categories:
 
 1. Programming & Hackathon
 2. Cyber Security & CTF
@@ -73,28 +67,25 @@ ACHIEVO memiliki 10 kategori utama:
 9. Scientific Writing
 10. Technology Innovation
 
-## 4. Technology Stack
+---
 
-**Frontend**
-- HTML5
-- CSS3
-- Vanilla JavaScript
+## 🛠️ Tech Stack
 
-**Backend**
-- PHP Native
+| Technology | Usage |
+|---|---|
+| PHP Native | Backend |
+| HTML5 | Website Structure |
+| CSS3 | Styling and Layout |
+| Vanilla JavaScript | Frontend Interactions |
+| sessionStorage | Temporary Data Simulation |
+| Laragon | Local Development Environment |
+| Git & GitHub | Version Control |
 
-**Development Environment**
-- PHP Built-in Development Server
-- Laragon
-- Visual Studio Code / Antigravity IDE
+**Planned Database:** MySQL
 
-**Temporary Storage**
-- JavaScript sessionStorage (untuk simulasi, apabila sudah diaktifkan pada implementasi)
+---
 
-**Planned Database**
-- MySQL
-
-## 5. Project Structure
+## 📁 Project Structure
 
 ```text
 ACHIEVO/
@@ -104,7 +95,6 @@ ACHIEVO/
 │   │   ├── css/
 │   │   │   ├── admin.css
 │   │   │   └── login.css
-│   │   │
 │   │   └── js/
 │   │       └── admin.js
 │   │
@@ -168,64 +158,77 @@ ACHIEVO/
 └── search.php
 ```
 
-## 6. Installation & Setup
+---
 
-### Requirements
+## 🚀 Getting Started
 
-Pastikan perangkat memiliki:
-- PHP 8.x atau versi yang kompatibel.
-- Laragon atau PHP CLI.
-- Web browser.
-- Code editor.
+### 1. Clone Repository
 
-### Run Project
+```bash
+git clone https://github.com/rennero/ACHIEVO.git
+```
 
-Buka terminal pada direktori utama project ACHIEVO.
+### 2. Navigate to Project
 
-Jalankan PHP Built-in Development Server:
+```bash
+cd ACHIEVO
+```
+
+### 3. Configure PHP
+
+Make sure PHP 8.x or a compatible version is installed on your system.
+
+Check your PHP installation:
+
+```bash
+php -v
+```
+
+### 4. Start Development Server
+
+Run the following command from the project root directory:
 
 ```bash
 php -S localhost:8000
 ```
 
-Buka browser dan akses:
+### 5. Open Website
+
+Open your browser:
 
 **Public Website**
 
-```text
 http://localhost:8000/
-```
 
 **Admin Panel**
 
-```text
 http://localhost:8000/admin/login.php
-```
 
-Pastikan PHP tersedia melalui PATH atau gunakan lokasi executable PHP yang terpasang di komputer.
+---
 
-## 7. Design Concept
+## 🎨 Design Concept
 
-ACHIEVO menggunakan desain monochrome dengan karakter visual modern, minimalis, dan futuristik.
+ACHIEVO uses a monochrome visual identity with a modern, minimalist, and futuristic design approach.
 
 ### Color Palette
 
-| Color | Hex Code | Usage |
-|---|---|---|
-| Primary Background | #080808 | Main background |
-| Secondary Background | #111111 | Secondary sections |
-| Card Background | #181818 | Competition cards |
-| Border | #303030 | Borders and separators |
-| Primary Text | #FFFFFF | Main typography |
-| Secondary Text | #A1A1AA | Supporting text |
+| Color | Hex Code |
+|---|---|
+| Primary Background | `#080808` |
+| Secondary Background | `#111111` |
+| Card Background | `#181818` |
+| Border | `#303030` |
+| Primary Text | `#FFFFFF` |
+| Secondary Text | `#A1A1AA` |
 
 ### Typography
+- **Space Grotesk** — Headings.
+- **Inter** — Body text.
+- **Press Start 2P** — Small decorative pixel elements.
 
-- Space Grotesk — Headings.
-- Inter — Body text.
-- Press Start 2P — Small decorative pixel elements.
+---
 
-## 8. Development Status
+## 📌 Development Status
 
 | Component | Status |
 |---|---|
@@ -235,34 +238,39 @@ ACHIEVO menggunakan desain monochrome dengan karakter visual modern, minimalis, 
 | Competition Carousel | Completed |
 | Search & Filter | Completed |
 | Competition Detail Page | Completed |
-| Admin Login Interface | Frontend Completed |
-| Admin Dashboard | Frontend Completed |
-| Add Competition | Frontend Completed |
-| Edit Competition | Frontend Completed |
-| Delete Competition | Frontend Completed |
+| Admin Login Interface | Completed |
+| Admin Dashboard | Completed |
+| Add Competition Interface | Completed |
+| Edit Competition Interface | Completed |
+| Delete Competition Interface | Completed |
 | Temporary Data Simulation | Demo / Testing |
 | MySQL Integration | Planned |
 | Permanent Data Storage | Planned |
 | Automatic 60-Day Expiration | Planned |
 
-## 9. Future Development
+---
 
-Rencana pengembangan ACHIEVO selanjutnya:
+## 🔮 Future Development
 
-- Integrasi database MySQL.
-- Implementasi autentikasi administrator menggunakan PHP Session.
-- Implementasi CRUD kompetisi dengan database.
-- Penyimpanan poster kompetisi pada server.
-- Pengelolaan kategori melalui database.
-- Penghapusan otomatis kompetisi setelah 60 hari sejak pertama dipublikasikan.
-- Validasi dan keamanan input serta upload file.
-- Deployment website agar dapat diakses secara online.
+Planned improvements for ACHIEVO:
 
-## 10. Project Goal
+- MySQL database integration.
+- Secure administrator authentication using PHP sessions.
+- Complete competition CRUD functionality.
+- Permanent competition data storage.
+- Server-side poster upload management.
+- Database-driven category management.
+- Automatic competition expiration after 60 days from publication.
+- Input validation and application security.
+- Website deployment and public accessibility.
 
-ACHIEVO bertujuan menjadi platform yang memudahkan mahasiswa dalam menemukan informasi kompetisi dari berbagai bidang.
+---
 
-Melalui katalog yang terorganisasi dan sistem pengelolaan kompetisi yang sederhana, ACHIEVO diharapkan dapat memperluas akses informasi peluang pengembangan diri dan prestasi bagi generasi muda Indonesia.
+## 🎯 Project Goals
+
+ACHIEVO aims to make competition information more accessible to students and university learners throughout Indonesia.
+
+By providing an organized competition catalog and a simple management system, ACHIEVO seeks to help young people discover opportunities, develop their skills, and achieve their goals.
 
 ---
 
