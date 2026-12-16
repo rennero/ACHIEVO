@@ -20,6 +20,7 @@ declare(strict_types=1);
       class="search-bar__input"
       placeholder="Search competitions..."
       aria-label="Search competitions"
+      spellcheck="false"
     >
     <button type="submit" class="search-submit" aria-label="Search">
       <span>Search</span>

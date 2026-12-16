@@ -10,11 +10,9 @@ $categories = CompetitionService::getCategories();
 $filters = [
     'q' => trim((string) ($_GET['q'] ?? '')),
     'category' => trim((string) ($_GET['category'] ?? '')),
-    'level' => trim((string) ($_GET['level'] ?? '')),
     'format' => trim((string) ($_GET['format'] ?? '')),
     'fee' => trim((string) ($_GET['fee'] ?? '')),
-    'status' => trim((string) ($_GET['status'] ?? '')),
-    'sort' => trim((string) ($_GET['sort'] ?? 'featured')),
+    'sort' => trim((string) ($_GET['sort'] ?? 'latest')),
 ];
 
 $results = CompetitionService::filter($filters);
@@ -74,29 +72,13 @@ $headline = $filters['q'] !== ''
           <label class="sort-control" for="catalogSortSelect">
             <span>Sort:</span>
             <select id="catalogSortSelect" aria-label="Sort search results">
-              <option value="featured" <?= $filters['sort'] === 'featured' ? 'selected' : '' ?>>Featured First</option>
-              <option value="deadline" <?= $filters['sort'] === 'deadline' ? 'selected' : '' ?>>Nearest Deadline</option>
+              <option value="latest" <?= $filters['sort'] !== 'az' ? 'selected' : '' ?>>Latest First</option>
               <option value="az" <?= $filters['sort'] === 'az' ? 'selected' : '' ?>>Name (A–Z)</option>
             </select>
           </label>
         </div>
 
-        <?php if (empty($results)): ?>
-          <div class="empty-state">
-            <div class="empty-state__icon">
-              <i data-lucide="search-x" width="24" height="24"></i>
-            </div>
-            <span class="pixel-label">NO RESULTS</span>
-            <h2 class="empty-state__title">No Matching Competitions Found</h2>
-            <p class="empty-state__desc">
-              Try searching with a different keyword like "Hackathon", "CTF", "UI/UX", "ITB", "UI", or reset your filters.
-            </p>
-            <a href="<?= e(url('search.php')) ?>" class="btn btn-primary">
-              <span>Reset Filters</span>
-              <i data-lucide="rotate-ccw"></i>
-            </a>
-          </div>
-        <?php else: ?>
+        <?php if (!empty($results)): ?>
           <div class="catalog-grid stagger-group is-visible">
             <?php foreach ($results as $idx => $competition): ?>
               <?php
@@ -110,8 +92,6 @@ $headline = $filters['q'] !== ''
       </div>
     </section>
   </main>
-
-  <?php include __DIR__ . '/includes/footer.php'; ?>
 
   <script src="<?= e(asset('js/main.js')) ?>" defer></script>
   <script src="<?= e(asset('js/filters.js')) ?>" defer></script>

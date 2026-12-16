@@ -94,33 +94,7 @@ $groupedCompetitions = CompetitionService::getGroupedByCategory();
         ?>
       <?php endforeach; ?>
     </div>
-
-    <section class="cta-section reveal" aria-labelledby="ctaHeading">
-      <div class="container">
-        <div class="cta-box">
-          <span class="cta-box__corner cta-box__corner--tl" aria-hidden="true"></span>
-          <span class="cta-box__corner cta-box__corner--tr" aria-hidden="true"></span>
-          <span class="cta-box__corner cta-box__corner--bl" aria-hidden="true"></span>
-          <span class="cta-box__corner cta-box__corner--br" aria-hidden="true"></span>
-
-          <span class="pixel-label pixel-label--bright">
-            <span class="pixel-dot pixel-pulse"></span>
-            READY TO COMPETE?
-          </span>
-
-          <h2 class="cta-title glow-text" id="ctaHeading">
-            Your Next Achievement Starts Here.
-          </h2>
-
-          <p class="cta-subtitle">
-            Browse every active national technology competition across 10 specialized disciplines and go directly to the official organizer portal.
-          </p>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <?php include __DIR__ . '/includes/footer.php'; ?>
 
   <script src="<?= e(asset('js/main.js')) ?>" defer></script>
   <script src="<?= e(asset('js/carousel.js')) ?>" defer></script>

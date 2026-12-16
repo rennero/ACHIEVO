@@ -118,8 +118,6 @@ $categories = CompetitionService::getCategories();
     </section>
   </main>
 
-  <?php include __DIR__ . '/../includes/footer.php'; ?>
-
   <script src="<?= e(asset('js/main.js')) ?>" defer></script>
   <script src="<?= e(asset('js/animations.js')) ?>" defer></script>
 </body>

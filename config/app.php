@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+
+// Konfigurasi nama & tahun aplikasi
 define('APP_NAME', 'ACHIEVO');
 define('APP_TAGLINE', 'Find Your Next Achievement.');
 define('APP_YEAR', '2026');
@@ -32,6 +34,9 @@ function url(string $path = ''): string
 
 function asset(string $path): string
 {
+    if (str_starts_with($path, 'data:') || str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+        return $path;
+    }
     return url('assets/' . ltrim($path, '/'));
 }
 

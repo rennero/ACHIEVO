@@ -57,7 +57,6 @@
       });
     }
 
-    // Keyboard navigation when track is focused
     track.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
@@ -68,7 +67,6 @@
       }
     });
 
-    // Pointer click-and-drag scrolling
     let isPointerDown = false;
     let isDragging = false;
     let startX = 0;
@@ -105,7 +103,6 @@
       }
     });
 
-    // Interactive press-and-drag scrollbar on .carousel-progress
     if (progressTrack && progressBar) {
       let isBarDragging = false;
       let grabOffsetX = 0;
@@ -161,7 +158,7 @@
           try {
             progressTrack.releasePointerCapture(event.pointerId);
           } catch (err) {
-            // Ignore if pointer capture was already released
+
           }
         }
       };

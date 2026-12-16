@@ -163,10 +163,41 @@
     sections.forEach((section) => observer.observe(section));
   }
 
+  function initPosterLightbox() {
+    const trigger = document.getElementById('detailPosterTrigger');
+    const lightbox = document.getElementById('posterLightbox');
+    if (!trigger || !lightbox) return;
+
+    const setOpen = (isOpen) => {
+      lightbox.classList.toggle('is-open', isOpen);
+      lightbox.setAttribute('aria-hidden', String(!isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+
+    trigger.addEventListener('click', () => setOpen(true));
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setOpen(true);
+      }
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initIcons();
     initHeaderScroll();
     initCategoryStripScroll();
     initCategoryJumpSpy();
+    initPosterLightbox();
   });
 })();

@@ -5,8 +5,11 @@ require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/services/CompetitionService.php';
 
 $activePage = 'explore';
+$id = (int) ($_GET['id'] ?? 0);
 $slug = trim((string) ($_GET['slug'] ?? ''));
-$competition = $slug !== '' ? CompetitionService::findBySlug($slug) : null;
+$competition = $id > 0
+    ? CompetitionService::findById($id)
+    : ($slug !== '' ? CompetitionService::findBySlug($slug) : null);
 $categories = CompetitionService::getCategories();
 $relatedCompetitions = $competition
     ? CompetitionService::getRelated((string) $competition['category_slug'], (string) $competition['slug'], 4)
@@ -77,55 +80,51 @@ $pageTitle = $competition
           <span class="breadcrumb__current"><?= e((string) $competition['title']) ?></span>
         </nav>
 
+        <?php
+          $mainPoster = (string) $competition['poster'];
+          $mainTitle = (string) $competition['title'];
+        ?>
         <div class="detail-layout">
           <div>
-            <div class="detail-poster-card reveal">
-              <img
-                src="<?= e(asset((string) $competition['poster'])) ?>"
-                alt="<?= e((string) $competition['title']) ?> official poster"
-                width="960"
-                height="540"
+            <?php if ((string) $competition['poster'] !== ''): ?>
+              <div
+                class="detail-poster-card reveal"
+                id="detailPosterTrigger"
+                role="button"
+                tabindex="0"
+                aria-label="Open full-size competition poster"
               >
-              <div class="detail-poster-card__badges">
-                <span class="comp-badge comp-badge--category"><?= e((string) $competition['category_name']) ?></span>
-                <span class="comp-badge comp-badge--format"><?= e((string) $competition['format']) ?></span>
+                <img
+                  src="<?= e(asset((string) $competition['poster'])) ?>"
+                  alt="<?= e((string) $competition['title']) ?> official poster"
+                  width="960"
+                  height="540"
+                >
+                <div class="detail-poster-card__badges">
+                  <span class="comp-badge comp-badge--category"><?= e((string) $competition['category_name']) ?></span>
+                </div>
+                <span class="detail-poster-card__zoom" aria-hidden="true">
+                  <i data-lucide="maximize-2"></i>
+                  <span>View Full</span>
+                </span>
               </div>
-            </div>
+            <?php endif; ?>
 
             <div class="detail-header reveal">
-              <span class="pixel-label pixel-label--bright">
-                <span class="pixel-dot pixel-pulse"></span>
-                <?= e(strtoupper((string) $competition['status'])) ?> // <?= e((string) $competition['level']) ?>
-              </span>
               <h1 class="detail-title glow-text"><?= e((string) $competition['title']) ?></h1>
-              <p class="detail-organizer">
-                <i data-lucide="building-2" aria-hidden="true"></i>
-                <span>Organized by <strong><?= e((string) $competition['organizer']) ?></strong></span>
-              </p>
             </div>
 
-            <section class="detail-panel reveal" aria-labelledby="descHeading">
-              <h2 class="detail-panel__title" id="descHeading">
-                <i data-lucide="file-text" aria-hidden="true"></i>
-                <span>Competition Overview</span>
-              </h2>
-              <div class="detail-prose">
-                <?php foreach (explode("\n\n", (string) $competition['description']) as $paragraph): ?>
-                  <p><?= e($paragraph) ?></p>
-                <?php endforeach; ?>
-              </div>
-            </section>
-
-            <section class="detail-panel reveal" aria-labelledby="prizeHeading">
-              <h2 class="detail-panel__title" id="prizeHeading">
-                <i data-lucide="trophy" aria-hidden="true"></i>
-                <span>Prize &amp; Recognition</span>
-              </h2>
-              <div class="detail-prose">
-                <p><strong style="color: var(--text-primary);"><?= e((string) $competition['prize']) ?></strong></p>
-                <p>Official awards, certificates, and any additional finalist benefits are verified and distributed directly by <?= e((string) $competition['organizer']) ?>.</p>
-              </div>
-            </section>
+            <?php if ((string) $competition['prize'] !== ''): ?>
+              <section class="detail-panel reveal" aria-labelledby="prizeHeading">
+                <h2 class="detail-panel__title" id="prizeHeading">
+                  <i data-lucide="trophy" aria-hidden="true"></i>
+                  <span>Prize &amp; Recognition</span>
+                </h2>
+                <div class="detail-prose">
+                  <p><strong style="color: var(--text-primary);"><?= nl2br(e((string) $competition['prize'])) ?></strong></p>
+                </div>
+              </section>
+            <?php endif; ?>
           </div>
 
           <aside class="detail-sidebar reveal" aria-label="Competition summary">
@@ -133,49 +132,37 @@ $pageTitle = $competition
               <div class="detail-meta-list">
                 <div class="detail-meta-row">
                   <span class="detail-meta-row__key"><i data-lucide="tag"></i> Category</span>
-                  <span class="detail-meta-row__val"><?= e((string) $competition['category_name']) ?></span>
-                </div>
-                <div class="detail-meta-row">
-                  <span class="detail-meta-row__key"><i data-lucide="graduation-cap"></i> Education Level</span>
-                  <span class="detail-meta-row__val"><?= e((string) $competition['level']) ?></span>
+                  <span class="detail-meta-row__val"><?= e((string) $competition['category_name'] !== '' ? (string) $competition['category_name'] : 'Not specified') ?></span>
                 </div>
                 <div class="detail-meta-row">
                   <span class="detail-meta-row__key"><i data-lucide="globe"></i> Format</span>
-                  <span class="detail-meta-row__val"><?= e((string) $competition['format']) ?></span>
+                  <span class="detail-meta-row__val"><?= e((string) $competition['format'] !== '' ? (string) $competition['format'] : 'Not specified') ?></span>
                 </div>
                 <div class="detail-meta-row">
                   <span class="detail-meta-row__key"><i data-lucide="wallet"></i> Registration Fee</span>
-                  <span class="detail-meta-row__val"><?= e((string) $competition['fee_label']) ?></span>
+                  <span class="detail-meta-row__val"><?= e((string) $competition['fee_label'] !== '' ? (string) $competition['fee_label'] : 'Not specified') ?></span>
                 </div>
                 <div class="detail-meta-row">
                   <span class="detail-meta-row__key"><i data-lucide="users"></i> Team Size</span>
-                  <span class="detail-meta-row__val"><?= e((string) $competition['team_size']) ?></span>
+                  <span class="detail-meta-row__val"><?= e((string) $competition['team_size'] !== '' ? (string) $competition['team_size'] : 'Not specified') ?></span>
                 </div>
               </div>
             </div>
 
-            <div class="detail-source-box">
-              <span class="pixel-label">ORIGINAL SOURCE URL</span>
-              <a
-                href="<?= e((string) $competition['source_url']) ?>"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="detail-source-link"
-              >
-                <i data-lucide="arrow-up-right" width="15" height="15"></i>
-                <span><?= e((string) $competition['source_url']) ?></span>
-              </a>
-              <span class="pixel-label" style="margin-top: 0.55rem;">REGISTRATION PORTAL</span>
-              <a
-                href="<?= e((string) $competition['registration_url']) ?>"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="detail-source-link"
-              >
-                <i data-lucide="arrow-up-right" width="15" height="15"></i>
-                <span><?= e((string) $competition['registration_url']) ?></span>
-              </a>
-            </div>
+            <?php if ((string) $competition['source_url'] !== ''): ?>
+              <div class="detail-source-box">
+                <span class="pixel-label">ORIGINAL SOURCE URL</span>
+                <a
+                  href="<?= e((string) $competition['source_url']) ?>"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="detail-source-link"
+                >
+                  <i data-lucide="arrow-up-right" width="15" height="15"></i>
+                  <span><?= e((string) $competition['source_url']) ?></span>
+                </a>
+              </div>
+            <?php endif; ?>
           </aside>
         </div>
 
@@ -187,13 +174,6 @@ $pageTitle = $competition
                 <h2 class="section-title" id="relatedHeading">More in <?= e((string) $competition['category_name']) ?></h2>
               </div>
               <div class="section-header__actions">
-                <a
-                  href="<?= e(url('search.php?category=' . urlencode((string) $competition['category_slug']))) ?>"
-                  class="view-all-link"
-                >
-                  <span>View All</span>
-                  <i data-lucide="arrow-right"></i>
-                </a>
                 <div class="carousel-controls">
                   <button type="button" class="carousel-btn" data-carousel-prev="related" aria-label="Previous related">
                     <i data-lucide="chevron-left"></i>
@@ -222,11 +202,21 @@ $pageTitle = $competition
             </div>
           </section>
         <?php endif; ?>
+        <?php if ($mainPoster !== ''): ?>
+          <div class="poster-lightbox" id="posterLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full-size competition poster">
+            <div class="poster-lightbox__backdrop" data-lightbox-close></div>
+            <div class="poster-lightbox__stage">
+              <img
+                src="<?= e(asset($mainPoster)) ?>"
+                alt="<?= e($mainTitle) ?> full poster"
+                class="poster-lightbox__img"
+              >
+            </div>
+          </div>
+        <?php endif; ?>
       <?php endif; ?>
     </div>
   </main>
-
-  <?php include __DIR__ . '/includes/footer.php'; ?>
 
   <script src="<?= e(asset('js/main.js')) ?>" defer></script>
   <script src="<?= e(asset('js/carousel.js')) ?>" defer></script>

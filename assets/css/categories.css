@@ -81,6 +81,7 @@
   pointer-events: none;
 }
 
+/* Scrollbar geser kategori */
 .carousel-progress {
   position: relative;
   width: 100%;
@@ -140,4 +141,52 @@
 
 .carousel-progress.is-dragging .carousel-progress__bar {
   transition: height 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.category-empty {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: clamp(2.5rem, 5vw, 3.5rem) 1.5rem;
+  background-color: rgba(17, 17, 17, 0.72);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.category-empty__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.15rem;
+}
+
+.category-empty__icon svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.85;
+}
+
+.category-empty__title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.category-empty__desc {
+  max-width: 440px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }

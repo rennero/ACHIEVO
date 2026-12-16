@@ -83,9 +83,9 @@
             <a href="${escapeHtml(item.href)}" class="search-suggestion-item">
               <div>
                 <div class="search-suggestion-item__title">${escapeHtml(item.title)}</div>
-                <div class="search-suggestion-item__meta">${escapeHtml(item.organizer)} &middot; ${escapeHtml(item.categoryName)}</div>
+                <div class="search-suggestion-item__meta">${escapeHtml(item.categoryName)}${item.organizer ? ' &middot; ' + escapeHtml(item.organizer) : ''}</div>
               </div>
-              <span class="search-suggestion-item__badge">${escapeHtml(item.format)}</span>
+              ${item.format ? `<span class="search-suggestion-item__badge">${escapeHtml(item.format)}</span>` : ''}
             </a>`
           )
           .join('');
